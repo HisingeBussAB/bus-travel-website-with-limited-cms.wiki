@@ -17,17 +17,21 @@ Upon successful login the (table_prefix)_loggedin table is cleared of all entire
 A new database entry for this login is created and session variables are altered according to the following:
 
 ### Unique variables used
-$uniquesalt = bin2hex(openssl_random_pseudo_bytes(32))
-$microtime = microtime(false);
+* $uniquesalt = bin2hex(openssl_random_pseudo_bytes(32))
+* $microtime = microtime(false);
 
 ### Session
-$_SESSION['LOGGED_IN_TOKEN'] constructed with hash('sha256', $username . $microtime . LOGGED_IN_TOKEN_SALT);
-$_SESSION['LOGGED_IN_USER'] = hash('sha256', plaintext username . $_SERVER['HTTP_USER_AGENT'] . $uniquesalt);
-$_SESSION['USER'] = plaintext username
-$_SESSION['MICROTIME'] = $microtime
+* $_SESSION['LOGGED_IN_TOKEN'] constructed with hash('sha256', $username . $microtime . LOGGED_IN_TOKEN_SALT);
+* $_SESSION['LOGGED_IN_USER'] = hash('sha256', plaintext username . $_SERVER['HTTP_USER_AGENT'] . $uniquesalt);
+* $_SESSION['USER'] = plaintext username
+* $_SESSION['MICROTIME'] = $microtime
 
 ### Database
-token = same as $_SESSION['LOGGED_IN_TOKEN']
-salt = $uniquesalt
-user = plaintext username
+* token = same as $_SESSION['LOGGED_IN_TOKEN']
+* salt = $uniquesalt
+* user = plaintext username
+* time = time of login unix timestamp
 
+This means the LOGGED_IN_TOKEN can't be rebuilt from the database only because it doesn't store the microtime. While LOGGED_IN_USER can't be rebuilt from the session alone because the session does not store the unique salt.
+
+The IF logged in check will rebuild the LOGGED_IN_TOKEN and the LOGGED_IN_USER and compare the hashes. The LOGGED_IN_TOKEN and username will be the same in the database and session.
