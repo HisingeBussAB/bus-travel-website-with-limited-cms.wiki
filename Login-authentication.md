@@ -23,8 +23,14 @@ A new database entry for this login is created and session variables are altered
 * $microtime = microtime(false);
 
 ### Session
-* $_SESSION['LOGGED_IN_TOKEN'] = hash('sha256', $username . $microtime . LOGGED_IN_TOKEN_SALT);
-* $_SESSION['LOGGED_IN_USER'] = hash('sha256', plaintext username . $_SERVER['HTTP_USER_AGENT'] . $uniquesalt);
+* $_SESSION['LOGGED_IN_TOKEN'] (sha256 hash)
+    * $username
+    * $microtime
+    * LOGGED_IN_TOKEN_SALT
+* $_SESSION['LOGGED_IN_USER'] (sha256 hash)
+    * plaintext username
+    * $_SERVER['HTTP_USER_AGENT']
+    * $uniquesalt
 * $_SESSION['USER'] = plaintext username
 * $_SESSION['MICROTIME'] = $microtime
 
