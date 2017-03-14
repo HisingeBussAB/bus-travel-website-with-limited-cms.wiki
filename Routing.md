@@ -9,6 +9,6 @@ There is not that much content in this project and only two categories of dynami
 ## Admin
 /admin-cp/admin.php will contain the router for the admin panel.
 
-##AJAX
+## AJAX
 /api/api.php will handle the routing of internal ajax calls.
 
