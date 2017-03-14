@@ -43,4 +43,6 @@ A new database entry for this login is created and session variables are altered
 This means the LOGGED_IN_TOKEN can't be rebuilt from the database only because it doesn't store the microtime. While LOGGED_IN_USER can't be rebuilt from the session alone because the session does not store the unique salt.
 
 TODO:
-The IF logged in check will rebuild the LOGGED_IN_TOKEN and the LOGGED_IN_USER and compare the hashes. The LOGGED_IN_TOKEN and username will be the same in the database and session. The function should first construct the LOGGED_IN_TOKEN hash then look for it in the database and construct the LOGGED_IN_USER hash and compare them with the current session.
+The IF logged in check will rebuild the LOGGED_IN_TOKEN and the LOGGED_IN_USER and compare the hashes. The LOGGED_IN_TOKEN and username will be the same in the database and session. The function should first construct the LOGGED_IN_TOKEN hash then look for it in the database and construct the LOGGED_IN_USER hash and compare them with the current session. 
+
+It maybe be possible to guess the microtime, but it would also require our fixed salts to have been compromised to rebuild the token hash.
