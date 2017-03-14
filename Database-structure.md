@@ -20,7 +20,6 @@ The password is stored using password_hash(PASSWORD_DEFAULT).
 
 ## (table_prefix)_loggedin
 time INT,
-microtime VARCHAR(40)
 token CHAR(64)
 salt CHAR(64)
 user  CHAR(64)
