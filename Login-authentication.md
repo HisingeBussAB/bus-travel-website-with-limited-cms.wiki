@@ -1,0 +1,33 @@
+# Login authentication
+
+The login is verifierad and checked by admin-cp/php/take-login.php, this should be accessed via ajax call from admin-cp/login.php.
+
+take-login.php will need to pass the following checks to allow login
+* hammerguard() - checks if $_SERVER['REMOTE_ADDR'] is a valid IP or sets it to 0.0.0.0 then checks that hammering is not occurring from that $_SERVER['REMOTE_ADDR'].
+* Checks that the method is POST
+* Checks that FIXED_LOGIN_TOKEN is set in session from the login page.
+* Checks that a random token has been set in session at login page and that the same has been sent along with the form.
+* Checks Googles reCAPTCHA.
+* Applies trim and FILTER_SANITIZE_STRING to username. Ask database with prepared PDO if it exists.
+* If the user exists trim input password, get password from database and compare with password_verify().
+
+If these checks are passed login is granted and 200 is returned. If not the script will exit with a 403 response code.
+
+Upon successful login the (table_prefix)_loggedin table is cleared of all entires older then 14400 seconds.
+A new database entry for this login is created and session variables are altered according to the following:
+
+### Unique variables used
+$uniquesalt = bin2hex(openssl_random_pseudo_bytes(32))
+$microtime = microtime(false);
+
+### Session
+$_SESSION['LOGGED_IN_TOKEN'] constructed with hash('sha256', $username . $microtime . LOGGED_IN_TOKEN_SALT);
+$_SESSION['LOGGED_IN_USER'] = hash('sha256', plaintext username . $_SERVER['HTTP_USER_AGENT'] . $uniquesalt);
+$_SESSION['USER'] = plaintext username
+$_SESSION['MICROTIME'] = $microtime
+
+### Database
+token = same as $_SESSION['LOGGED_IN_TOKEN']
+salt = $uniquesalt
+user = plaintext username
+
