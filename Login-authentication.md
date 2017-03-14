@@ -24,7 +24,7 @@ A new database entry for this login is created and session variables are altered
 
 ### Session
 * $_SESSION['LOGGED_IN_TOKEN'] (sha256 hash)
-    * $username
+    * plaintext username
     * $microtime
     * LOGGED_IN_TOKEN_SALT
 * $_SESSION['LOGGED_IN_USER'] (sha256 hash)
