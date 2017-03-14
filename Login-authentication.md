@@ -2,7 +2,7 @@
 
 The login is verified and checked by admin-cp/php/take-login.php, this should be accessed via ajax call from admin-cp/login.php.
 
-All sessions are using the sec_session_start() in mainfunc.php. Note that the secure flag can be changed in config.php, it should be set to true is SSL hosting is at all possible.
+All sessions are using the sec_session_start() in mainfunc.php. Note that the secure flag can be changed in config.php, it should be set to true if SSL hosting is at all possible.
 
 take-login.php will need to pass the following checks to allow login:
 * hammerguard() - checks if $_SERVER['REMOTE_ADDR'] is a valid IP or sets it to 0.0.0.0 then checks that hammering is not occurring from a hash of that value.
