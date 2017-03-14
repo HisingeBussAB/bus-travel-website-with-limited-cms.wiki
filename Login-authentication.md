@@ -1,6 +1,6 @@
 # Login authentication
 
-The login is verifierad and checked by admin-cp/php/take-login.php, this should be accessed via ajax call from admin-cp/login.php.
+The login is verified and checked by admin-cp/php/take-login.php, this should be accessed via ajax call from admin-cp/login.php.
 
 All sessions are using the sec_session_start() in mainfunc.php. Note that the secure flag can be changed in config.php, it should be set to true is SSL hosting is at all possible.
 
@@ -15,7 +15,7 @@ take-login.php will need to pass the following checks to allow login
 
 If these checks are passed login is granted and 200 is returned. If not the script will exit with a 403 response code.
 
-Upon successful login the (table_prefix)_loggedin table is cleared of all entires older then 14400 seconds.
+Upon successful login the (table_prefix)_loggedin table is cleared of all entries older then 14400 seconds.
 A new database entry for this login is created and session variables are altered according to the following:
 
 ### Unique variables used
