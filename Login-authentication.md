@@ -5,7 +5,7 @@ The login is verifierad and checked by admin-cp/php/take-login.php, this should 
 All sessions are using the sec_session_start() in mainfunc.php. Note that the secure flag can be changed in config.php, it should be set to true is SSL hosting is at all possible.
 
 take-login.php will need to pass the following checks to allow login
-* hammerguard() - checks if $_SERVER['REMOTE_ADDR'] is a valid IP or sets it to 0.0.0.0 then checks that hammering is not occurring from that $_SERVER['REMOTE_ADDR'].
+* hammerguard() - checks if $_SERVER['REMOTE_ADDR'] is a valid IP or sets it to 0.0.0.0 then checks that hammering is not occurring from a hash of that value.
 * Checks that the method is POST
 * Checks that FIXED_LOGIN_TOKEN is set in session from the login page.
 * Checks that a random token has been set in session at login page and that the same has been sent along with the form.
