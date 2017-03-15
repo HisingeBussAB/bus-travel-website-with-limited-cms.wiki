@@ -22,12 +22,14 @@ A new database entry for this login is created and session variables are altered
 
 ### Unique variables used
 * $uniquesalt = bin2hex(openssl_random_pseudo_bytes(32))
+* $sessionsalt = bin2hex(openssl_random_pseudo_bytes(6))
 * $microtime = microtime(false);
 
 ### Session
 * $_SESSION['LOGGED_IN_TOKEN'] (sha256 hash)
     * internal user id
     * $microtime
+    * $sessionsalt
     * LOGGED_IN_TOKEN_SALT
 * $_SESSION['LOGGED_IN_USER'] (sha256 hash)
     * internal user id
@@ -43,7 +45,7 @@ A new database entry for this login is created and session variables are altered
 * user = internal user id
 * time = time of login unix timestamp
 
-This means the LOGGED_IN_TOKEN can't be rebuilt from the database only because it doesn't store the microtime. While LOGGED_IN_USER can't be rebuilt from the session alone because the session does not store the unique salt.
+This means the LOGGED_IN_TOKEN can't be rebuilt from the database only because it doesn't store the microtime and sessionsalt. While LOGGED_IN_USER can't be rebuilt from the session alone because the session does not store the unique salt.
 
 TODO:
 The IF logged in check will rebuild the LOGGED_IN_TOKEN and the LOGGED_IN_USER and compare the hashes. The LOGGED_IN_TOKEN and internal user id will be the same in the database and session. The function should first construct the LOGGED_IN_TOKEN hash then look for it in the database and construct the LOGGED_IN_USER hash and compare them with the current session. 
