@@ -13,6 +13,8 @@ take-login.php will need to pass the following checks to allow login:
 * Applies trim and FILTER_SANITIZE_STRING to username. Ask database with prepared PDO if it exists.
 * If the user exists trim input password, get password from database and compare with password_verify().
 
+Note that passwords are stored with password_hash(password . FIX_PWD_SALT, DEFAULT_PASSWORD) and have to be verifed with password_verify(password . FIX_PWD_SALT, db_result).
+
 If these checks are passed login is granted and 200 is returned. If not the script will exit with a 403 response code.
 
 Upon successful login the (table_prefix)_loggedin table is cleared of all entries older then 14400 seconds.
