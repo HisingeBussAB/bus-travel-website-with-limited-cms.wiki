@@ -31,6 +31,7 @@ A new database entry for this login is created and session variables are altered
     * internal user id
     * $_SERVER['HTTP_USER_AGENT']
     * $uniquesalt
+    * LOGGED_IN_USER_SALT
 * $_SESSION['USER'] = internal user id
 * $_SESSION['MICROTIME'] = $microtime
 
