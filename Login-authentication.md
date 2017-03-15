@@ -33,7 +33,7 @@ A new database entry for this login is created and session variables are altered
     * LOGGED_IN_TOKEN_SALT
 * $_SESSION['LOGGED_IN_USER'] (sha256 hash)
     * internal user id
-    * $_SERVER['HTTP_USER_AGENT']
+    * $_SERVER['HTTP_USER_AGENT'] (SANITIZE_STRING)
     * $uniquesalt
     * LOGGED_IN_USER_SALT
 * $_SESSION['USER'] = internal user id
