@@ -17,7 +17,7 @@ includes the admin login page admincp/includes/pages/loginForm.php
 * Check content of JWT userid, tokenid, sitewide stamp and useragent
 
 #### On accept:
-* Regenerate the JWT and store the token and key in DB.
+* Regenerate the JWT and store the new token and new key in DB.
 
 
 ### setLogin()
