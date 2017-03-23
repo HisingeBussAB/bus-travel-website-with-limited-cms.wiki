@@ -54,8 +54,7 @@ includes the admin login page admincp/includes/pages/loginForm.php
 * time     = UNIX timestamp on first login
 * sessionid= sessionid above (identifier for the current loggin)
 
-For standard login check we will check that the session is set. That the $_SERVER['HTTP_USER_AGENT'] in the session and token has not changed. That the JWT is valid and has the correct token and watermark inside. As well as that the login hasn't expired. 
-For special sensitive operations we can also check that the REMOTE_ADDR matches the inital login and request a re-login if not.
+Note that we only expect to have a single user logged in and only that sporadically. This is only for the administrator interface and hence efficiency is not a priority in the way this is set up.
 
 There is a hard time limit in the database set to 28800. No login sessions older then this will be selected and all sessions older then this will be deleted when any login is accepted. This limit does not update on page reloads.
 
