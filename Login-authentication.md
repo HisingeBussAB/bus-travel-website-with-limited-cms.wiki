@@ -8,8 +8,17 @@
 includes the admin login page admincp/includes/pages/loginForm.php
 
 ### isLoggedIn()
-Returns true if logged in state is set and verified, otherwise false.
-This method will also regenerate loggin state: the session and the jwt token.
+#### Checks:
+* $_SESSION exists as expected
+* Checks HTTP_USER_AGENT is not changed again session
+* Checks if DB entry for the login session exists
+* If LOGIN_IP_LOCK is true check that REMOTE_ADDR match db entry
+* Check signature and decode JWT with key from DB
+* Check content of JWT userid, tokenid, sitewide stamp and useragent
+
+#### On accept:
+* Regenerate the JWT and store the token and key in DB.
+
 
 ### setLogin()
 #### Checks:
@@ -47,6 +56,12 @@ This method will also regenerate loggin state: the session and the jwt token.
 
 For standard login check we will check that the session is set. That the $_SERVER['HTTP_USER_AGENT'] in the session and token has not changed. That the JWT is valid and has the correct token and watermark inside. As well as that the login hasn't expired. 
 For special sensitive operations we can also check that the REMOTE_ADDR matches the inital login and request a re-login if not.
+
+There is a hard time limit in the database set to 28800. No login sessions older then this will be selected and all sessions older then this will be deleted when any login is accepted. This limit does not update on page reloads.
+
+The second time limit is 5400 seconds between page reloads. This is handled by the expiration time set in the PHP-JWTs built in functions not to decode JWT outside set time restrictions.
+
+
 
 
 
