@@ -23,6 +23,7 @@ This method will also regenerate loggin state: the session and the jwt token.
 #### Session state after login:
 * $_SESSION['isloggedin'] = userID (db key index for username)
 * $_SESSION['useragent']  = hash('sha256', $_SERVER['HTTP_USER_AGENT'])
+* $_SESSION['id'] = hash('sha256', microtime()) (identifier for the current loggin)
 
 #### JWT state after login:
 *  'iat'  => Current UNIX timestamp 
@@ -42,6 +43,7 @@ This method will also regenerate loggin state: the session and the jwt token.
 * jwtkey   = JWT-key(above) . JWT_KEY_PEPPER
 * jwttoken = jti(above)
 * time     = UNIX timestamp on first login
+* sessionid= sessionid above (identifier for the current loggin)
 
 For standard login check we will check that the session is set. That the $_SERVER['HTTP_USER_AGENT'] in the session and token has not changed. That the JWT is valid and has the correct token and watermark inside. As well as that the login hasn't expired. 
 For special sensitive operations we can also check that the REMOTE_ADDR matches the inital login and request a re-login if not.
