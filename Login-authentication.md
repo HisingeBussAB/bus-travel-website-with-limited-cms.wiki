@@ -56,10 +56,12 @@ includes the admin login page admincp/includes/pages/loginForm.php
 
 Note that we only expect to have a single user logged in and only that sporadically. This is only for the administrator interface and hence efficiency is not a priority in the way this is set up.
 
-There is a hard time limit in the database set to 28800. No login sessions older then this will be selected and all sessions older then this will be deleted when any login is accepted. This limit does not update on page reloads.
+#### Timeouts:
 
-The second time limit is 5400 seconds between page reloads. This is handled by the expiration time set in the PHP-JWTs built in functions not to decode JWT outside set time restrictions.
+The inactivity timeout is controlled by the JWT expired parameter and set to 5440 seconds by default.
+A page load or form submission is valid activity.
 
+There is also a maximum limit of 43200s that a login can last from first login. It is unlikely that someone will hit this limit without hitting the inactivity limit forcing a new login.
 
 
 
